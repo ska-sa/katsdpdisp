@@ -10,7 +10,7 @@ import tornado.httpserver
 import tornado.web
 import tornado.websocket
 import tornado.template
-from pkg_resources import resource_filename
+import importlib.resources
 import os
 import traceback
 import subprocess
@@ -34,7 +34,7 @@ import signal
 import numbers
 import six
 
-SERVE_PATH=resource_filename('katsdpdisp', 'html')
+SERVE_PATH = str(importlib.resources.files('katsdpdisp') / 'html')
 
 np.set_printoptions(threshold=4096)
 np.seterr(all='ignore')
